@@ -5,6 +5,8 @@ export interface Palette {
   fog: string;
   grass: string;
   grassEdge: string;
+  soil: string;
+  foliage: string;
   path: string;
   ambient: number;
   sun: number;
@@ -26,9 +28,11 @@ export interface Palette {
 const day: Palette = {
   sky: "#add4ec",
   fog: "#bfe0f2",
-  grass: "#7cc46a",
-  grassEdge: "#5aa64f",
-  path: "#e6d3a3",
+  grass: "#83c06a",
+  grassEdge: "#63a352",
+  soil: "#b98b57",
+  foliage: "#5aa85a",
+  path: "#e7cf94",
   ambient: 0.85,
   sun: 1.8,
   sunColor: "#fff3d6",
@@ -51,6 +55,8 @@ const night: Palette = {
   fog: "#0e1830",
   grass: "#31573f",
   grassEdge: "#22402e",
+  soil: "#3c2e22",
+  foliage: "#2b4d34",
   path: "#5a5540",
   ambient: 0.5,
   sun: 0.6,

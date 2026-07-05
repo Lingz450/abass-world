@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useFrame } from "@react-three/fiber";
+import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { Zone } from "./Zone";
 import { TMaterial } from "./Themed";
@@ -213,24 +214,21 @@ export function ProjectsPavilion() {
 export function CareerTower() {
   return (
     <Zone id="career" label="Career" position={anchors.career} labelHeight={6.2}>
-      <mesh position={[0, 2.5, 0]} castShadow receiveShadow>
-        <boxGeometry args={[3, 5, 2.6]} />
+      <RoundedBox args={[3, 5, 2.6]} radius={0.12} smoothness={4} position={[0, 2.5, 0]} castShadow receiveShadow>
         <TMaterial colorKey="building2" roughness={0.85} />
-      </mesh>
+      </RoundedBox>
       {/* roof cap */}
-      <mesh position={[0, 5.2, 0]} castShadow>
-        <boxGeometry args={[3.3, 0.4, 2.9]} />
+      <RoundedBox args={[3.3, 0.4, 2.9]} radius={0.1} smoothness={4} position={[0, 5.2, 0]} castShadow>
         <TMaterial colorKey="hub" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 5.7, 0]} castShadow>
-        <boxGeometry args={[0.5, 0.8, 0.5]} />
+      </RoundedBox>
+      <RoundedBox args={[0.5, 0.8, 0.5]} radius={0.1} smoothness={3} position={[0, 5.7, 0]} castShadow>
         <TMaterial
           colorKey="accent2"
           emissiveKey="accent2"
           glowKey="lampGlow"
           glowScale={2}
         />
-      </mesh>
+      </RoundedBox>
       {/* front + back windows */}
       <WindowGrid cols={3} rows={4} spacingX={0.8} spacingY={1.05} z={1.32} y0={1.2} />
       <group rotation={[0, Math.PI, 0]}>
@@ -247,10 +245,9 @@ export function CareerTower() {
 export function WritingBooth() {
   return (
     <Zone id="writing" label="Writing" position={anchors.writing} labelHeight={2.9}>
-      <mesh position={[0, 0.9, 0]} castShadow receiveShadow>
-        <boxGeometry args={[2.4, 1.8, 1.8]} />
+      <RoundedBox args={[2.4, 1.8, 1.8]} radius={0.14} smoothness={4} position={[0, 0.9, 0]} castShadow receiveShadow>
         <TMaterial colorKey="building3" roughness={0.9} />
-      </mesh>
+      </RoundedBox>
       {/* counter opening glow */}
       <mesh position={[0, 1, 0.92]}>
         <planeGeometry args={[1.7, 0.9]} />
@@ -268,10 +265,9 @@ export function WritingBooth() {
         <TMaterial colorKey="accent" roughness={0.8} />
       </mesh>
       {/* roof */}
-      <mesh position={[0, 2.05, 0]} castShadow>
-        <boxGeometry args={[2.6, 0.3, 2]} />
+      <RoundedBox args={[2.6, 0.3, 2]} radius={0.1} smoothness={4} position={[0, 2.05, 0]} castShadow>
         <TMaterial colorKey="hub" roughness={0.9} />
-      </mesh>
+      </RoundedBox>
     </Zone>
   );
 }
@@ -284,20 +280,18 @@ export function ContactMailbox() {
   return (
     <Zone id="contact" label="Contact" position={anchors.contact} labelHeight={3.2}>
       {/* plinth */}
-      <mesh position={[0, 0.15, 0]} castShadow receiveShadow>
-        <boxGeometry args={[1.5, 0.3, 1.2]} />
+      <RoundedBox args={[1.5, 0.3, 1.2]} radius={0.08} smoothness={4} position={[0, 0.15, 0]} castShadow receiveShadow>
         <TMaterial colorKey="hub" roughness={0.9} />
-      </mesh>
+      </RoundedBox>
       {/* post */}
       <mesh position={[0, 0.9, 0]} castShadow>
         <cylinderGeometry args={[0.16, 0.18, 1.4, 8]} />
-        <meshStandardMaterial color="#3a3f46" flatShading roughness={0.8} />
+        <meshStandardMaterial color="#3a3f46" roughness={0.8} envMapIntensity={0.5} />
       </mesh>
       {/* mailbox body */}
-      <mesh position={[0, 1.9, 0]} castShadow>
-        <boxGeometry args={[1.3, 1.1, 0.9]} />
+      <RoundedBox args={[1.3, 1.1, 0.9]} radius={0.16} smoothness={4} position={[0, 1.9, 0]} castShadow>
         <TMaterial colorKey="accent" roughness={0.55} />
-      </mesh>
+      </RoundedBox>
       {/* rounded top */}
       <mesh position={[0, 2.45, 0]} rotation={[Math.PI / 2, 0, 0]} castShadow>
         <cylinderGeometry args={[0.65, 0.65, 1.3, 16, 1, false, 0, Math.PI]} />
@@ -317,7 +311,7 @@ export function ContactMailbox() {
       {/* flag */}
       <mesh position={[0.7, 2.2, 0]} castShadow>
         <boxGeometry args={[0.08, 0.5, 0.08]} />
-        <meshStandardMaterial color="#3a3f46" flatShading />
+        <meshStandardMaterial color="#3a3f46" envMapIntensity={0.5} />
       </mesh>
       <mesh position={[0.55, 2.35, 0]} castShadow>
         <boxGeometry args={[0.3, 0.22, 0.04]} />

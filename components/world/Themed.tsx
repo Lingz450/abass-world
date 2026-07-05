@@ -47,5 +47,13 @@ export function TMaterial({
     }
   });
 
-  return <meshStandardMaterial ref={ref} flatShading {...props} />;
+  return (
+    <meshStandardMaterial
+      ref={ref}
+      roughness={0.85}
+      metalness={0}
+      envMapIntensity={0.55}
+      {...props}
+    />
+  );
 }

@@ -47,8 +47,8 @@ function Path({ to }: { to: [number, number, number] }) {
   const len = Math.hypot(x, z);
   const angle = Math.atan2(x, z);
   return (
-    <mesh position={[x / 2, 0.06, z / 2]} rotation={[0, angle, 0]} receiveShadow>
-      <boxGeometry args={[2.1, 0.12, len + 1]} />
+    <mesh position={[x / 2, 0.5, z / 2]} rotation={[0, angle, 0]} receiveShadow>
+      <boxGeometry args={[2.3, 0.16, len + 1]} />
       <TMaterial colorKey="path" roughness={1} />
     </mesh>
   );
@@ -74,7 +74,7 @@ export function Island() {
 
       {/* Soil underside for the floating-island look */}
       <mesh geometry={soilGeo} position={[0, -ISLAND.h, 0]}>
-        <TMaterial colorKey="grassEdge" roughness={1} />
+        <TMaterial colorKey="soil" roughness={1} />
       </mesh>
 
       {/* Paths from the central hub out to each zone */}
@@ -83,9 +83,14 @@ export function Island() {
       )}
 
       {/* Ring plaza under the hub */}
-      <mesh position={[0, 0.07, 0]} receiveShadow>
-        <cylinderGeometry args={[3.6, 3.6, 0.14, 44]} />
+      <mesh position={[0, 0.52, 0]} receiveShadow>
+        <cylinderGeometry args={[3.8, 3.8, 0.16, 56]} />
         <TMaterial colorKey="path" roughness={1} />
+      </mesh>
+      {/* raised grass lip framing the plaza */}
+      <mesh position={[0, 0.5, 0]} receiveShadow>
+        <cylinderGeometry args={[4.3, 4.3, 0.14, 56]} />
+        <TMaterial colorKey="grassEdge" roughness={1} />
       </mesh>
     </group>
   );

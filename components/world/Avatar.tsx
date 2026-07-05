@@ -98,11 +98,11 @@ export function Avatar() {
       {/* legs */}
       <mesh ref={legL} position={[-0.14, 0.35, 0]} castShadow>
         <boxGeometry args={[0.18, 0.5, 0.18]} />
-        <meshStandardMaterial color="#2b2f36" flatShading />
+        <meshStandardMaterial color="#2b2f36" envMapIntensity={0.5} />
       </mesh>
       <mesh ref={legR} position={[0.14, 0.35, 0]} castShadow>
         <boxGeometry args={[0.18, 0.5, 0.18]} />
-        <meshStandardMaterial color="#2b2f36" flatShading />
+        <meshStandardMaterial color="#2b2f36" envMapIntensity={0.5} />
       </mesh>
       {/* torso */}
       <mesh position={[0, 0.95, 0]} castShadow>
@@ -111,8 +111,8 @@ export function Avatar() {
       </mesh>
       {/* head */}
       <mesh position={[0, 1.55, 0]} castShadow>
-        <icosahedronGeometry args={[0.28, 0]} />
-        <meshStandardMaterial color="#f0d9b5" flatShading />
+        <icosahedronGeometry args={[0.28, 2]} />
+        <meshStandardMaterial color="#f0d9b5" roughness={0.7} envMapIntensity={0.5} />
       </mesh>
       {/* little visor */}
       <mesh position={[0, 1.57, 0.22]}>

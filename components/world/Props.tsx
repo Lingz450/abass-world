@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useFrame } from "@react-three/fiber";
+import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { TMaterial } from "./Themed";
 
@@ -15,16 +16,16 @@ export function Tree({
   return (
     <group position={position} scale={scale}>
       <mesh position={[0, 0.5, 0]} castShadow>
-        <cylinderGeometry args={[0.14, 0.18, 1, 6]} />
-        <meshStandardMaterial color="#6b4a2b" flatShading roughness={1} />
+        <cylinderGeometry args={[0.16, 0.2, 1, 8]} />
+        <meshStandardMaterial color="#6b4a2b" roughness={1} envMapIntensity={0.4} />
       </mesh>
-      <mesh position={[0, 1.35, 0]} castShadow>
-        <coneGeometry args={[0.75, 1.3, 7]} />
-        <TMaterial colorKey="grass" roughness={1} />
+      <mesh position={[0, 1.3, 0]} castShadow>
+        <coneGeometry args={[0.9, 1.5, 9]} />
+        <TMaterial colorKey="foliage" roughness={1} />
       </mesh>
       <mesh position={[0, 2.15, 0]} castShadow>
-        <coneGeometry args={[0.55, 1, 7]} />
-        <TMaterial colorKey="grass" roughness={1} />
+        <coneGeometry args={[0.66, 1.15, 9]} />
+        <TMaterial colorKey="foliage" roughness={1} />
       </mesh>
     </group>
   );
@@ -35,7 +36,7 @@ export function Lamp({ position }: { position: [number, number, number] }) {
     <group position={position}>
       <mesh position={[0, 1.1, 0]} castShadow>
         <cylinderGeometry args={[0.06, 0.08, 2.2, 6]} />
-        <meshStandardMaterial color="#2b2f36" flatShading roughness={0.8} />
+        <meshStandardMaterial color="#2b2f36" roughness={0.8} />
       </mesh>
       <mesh position={[0, 2.25, 0]}>
         <icosahedronGeometry args={[0.22, 0]} />
@@ -59,20 +60,17 @@ export function Bench({
   rotation?: number;
 }) {
   return (
-    <group position={position} rotation={[0, rotation, 0]}>
-      <mesh position={[0, 0.32, 0]} castShadow>
-        <boxGeometry args={[1.3, 0.1, 0.4]} />
-        <meshStandardMaterial color="#8a6a3a" flatShading roughness={1} />
-      </mesh>
-      <mesh position={[0, 0.55, -0.15]} rotation={[-0.3, 0, 0]} castShadow>
-        <boxGeometry args={[1.3, 0.1, 0.35]} />
-        <meshStandardMaterial color="#8a6a3a" flatShading roughness={1} />
-      </mesh>
+    <group position={[position[0], position[1] + 0.45, position[2]]} rotation={[0, rotation, 0]}>
+      <RoundedBox args={[1.3, 0.1, 0.4]} radius={0.045} smoothness={3} position={[0, 0.32, 0]} castShadow>
+        <meshStandardMaterial color="#8a6a3a" roughness={0.9} envMapIntensity={0.5} />
+      </RoundedBox>
+      <RoundedBox args={[1.3, 0.1, 0.35]} radius={0.045} smoothness={3} position={[0, 0.55, -0.15]} rotation={[-0.3, 0, 0]} castShadow>
+        <meshStandardMaterial color="#8a6a3a" roughness={0.9} envMapIntensity={0.5} />
+      </RoundedBox>
       {[-0.5, 0.5].map((x) => (
-        <mesh key={x} position={[x, 0.15, 0]} castShadow>
-          <boxGeometry args={[0.12, 0.3, 0.36]} />
-          <meshStandardMaterial color="#4a4a4a" flatShading roughness={1} />
-        </mesh>
+        <RoundedBox key={x} args={[0.12, 0.3, 0.36]} radius={0.04} smoothness={3} position={[x, 0.15, 0]} castShadow>
+          <meshStandardMaterial color="#4a4a4a" roughness={0.9} envMapIntensity={0.5} />
+        </RoundedBox>
       ))}
     </group>
   );
@@ -103,12 +101,12 @@ export function Bush({
   return (
     <group position={position} scale={scale}>
       <mesh position={[0, 0.3, 0]} castShadow>
-        <icosahedronGeometry args={[0.42, 0]} />
-        <TMaterial colorKey="grassEdge" roughness={1} />
+        <icosahedronGeometry args={[0.42, 1]} />
+        <TMaterial colorKey="foliage" roughness={1} />
       </mesh>
       <mesh position={[0.32, 0.22, 0.1]} castShadow>
-        <icosahedronGeometry args={[0.3, 0]} />
-        <TMaterial colorKey="grassEdge" roughness={1} />
+        <icosahedronGeometry args={[0.3, 1]} />
+        <TMaterial colorKey="foliage" roughness={1} />
       </mesh>
     </group>
   );
@@ -156,15 +154,15 @@ export function Cloud({
     <group ref={ref} position={position} scale={scale}>
       <mesh>
         <icosahedronGeometry args={[1.05, 0]} />
-        <TMaterial colorKey="cloud" roughness={1} flatShading />
+        <TMaterial colorKey="cloud" roughness={1} />
       </mesh>
       <mesh position={[1.1, -0.15, 0.15]}>
         <icosahedronGeometry args={[0.72, 0]} />
-        <TMaterial colorKey="cloud" roughness={1} flatShading />
+        <TMaterial colorKey="cloud" roughness={1} />
       </mesh>
       <mesh position={[-1.05, -0.2, -0.1]}>
         <icosahedronGeometry args={[0.62, 0]} />
-        <TMaterial colorKey="cloud" roughness={1} flatShading />
+        <TMaterial colorKey="cloud" roughness={1} />
       </mesh>
     </group>
   );
@@ -190,11 +188,11 @@ export function FloatingIslet({
     <group ref={ref} position={position} scale={scale}>
       {/* inverted cone — rock tapering downward */}
       <mesh rotation={[Math.PI, 0, 0]} castShadow>
-        <coneGeometry args={[1.15, 1.7, 6]} />
-        <TMaterial colorKey="grassEdge" roughness={1} />
+        <coneGeometry args={[1.15, 1.7, 8]} />
+        <TMaterial colorKey="soil" roughness={1} />
       </mesh>
       <mesh position={[0, 0.86, 0]}>
-        <cylinderGeometry args={[1.02, 1.15, 0.35, 6]} />
+        <cylinderGeometry args={[1.02, 1.15, 0.4, 8]} />
         <TMaterial colorKey="grass" roughness={1} />
       </mesh>
       <Tree position={[0, 1, 0]} scale={0.55} />

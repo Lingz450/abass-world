@@ -1,6 +1,6 @@
 "use client";
 
-import { Text, useTexture } from "@react-three/drei";
+import { RoundedBox, Text, useTexture } from "@react-three/drei";
 import * as THREE from "three";
 import { TMaterial } from "./Themed";
 import { nameboardPos } from "@/lib/layout";
@@ -18,16 +18,15 @@ export function Nameboard() {
       {/* posts */}
       {[-1.35, 1.35].map((x) => (
         <mesh key={x} position={[x, 0.8, 0]} castShadow>
-          <cylinderGeometry args={[0.09, 0.09, 1.6, 8]} />
-          <meshStandardMaterial color="#2b2f36" flatShading roughness={0.8} />
+          <cylinderGeometry args={[0.09, 0.09, 1.6, 16]} />
+          <meshStandardMaterial color="#2b2f36" roughness={0.8} envMapIntensity={0.5} />
         </mesh>
       ))}
 
       {/* board */}
-      <mesh position={[0, 2, 0]} rotation={TILT} castShadow>
-        <boxGeometry args={[3.7, 1.7, 0.14]} />
+      <RoundedBox args={[3.7, 1.7, 0.14]} radius={0.12} smoothness={4} position={[0, 2, 0]} rotation={TILT} castShadow>
         <TMaterial colorKey="hub" roughness={0.85} />
-      </mesh>
+      </RoundedBox>
 
       {/* accent bar along the top */}
       <mesh position={[0, 2.68, 0.06]} rotation={TILT}>

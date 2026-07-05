@@ -6,15 +6,13 @@ import { useWorld } from "@/store/useWorld";
 /**
  * Generative ambient music — Web Audio API, no audio files.
  *
- * A soft kalimba-style melody wanders over an A-major pentatonic scale on top
- * of a warm, filtered pad, all fed through a gentle echo. Calm, pleasant, and
- * never repeats exactly. Fades in/out with the mute toggle.
+ * A soft kalimba-style melody wanders over an A-major pentatonic scale, fed
+ * through a gentle echo. No background drone — just the melody and its space.
+ * Calm, pleasant, never repeats exactly. Fades in/out with the mute toggle.
  */
 
 // A-major pentatonic across two octaves — melodic and impossible to make dissonant.
 const SCALE = [220.0, 246.94, 277.18, 329.63, 369.99, 440.0, 493.88, 554.37, 659.26];
-// Pad chord: A2, E3, A3, C#4 — warm root voicing.
-const PAD = [110.0, 164.81, 220.0, 277.18];
 
 export function AudioManager() {
   const muted = useWorld((s) => s.muted);
@@ -111,34 +109,6 @@ export function AudioManager() {
     const ctx = ctxRef.current;
     const master = masterRef.current;
     if (!ctx || !master || timerRef.current !== null) return;
-
-    // Warm pad — slow attack, filtered triangles, barely-there.
-    const padFilter = ctx.createBiquadFilter();
-    padFilter.type = "lowpass";
-    padFilter.frequency.value = 420;
-    padFilter.Q.value = 0.4;
-    const padGain = ctx.createGain();
-    padGain.gain.setValueAtTime(0.0001, ctx.currentTime);
-    padGain.gain.exponentialRampToValueAtTime(0.045, ctx.currentTime + 6);
-    padFilter.connect(padGain);
-    padGain.connect(master);
-
-    PAD.forEach((f, i) => {
-      const o = ctx.createOscillator();
-      o.type = "triangle";
-      o.frequency.value = f;
-      o.detune.value = (i % 2 === 0 ? 1 : -1) * 4;
-      o.connect(padFilter);
-      o.start();
-      // Slow filter breathing.
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.04 + i * 0.013;
-      const lfoAmt = ctx.createGain();
-      lfoAmt.gain.value = 90;
-      lfo.connect(lfoAmt);
-      lfoAmt.connect(padFilter.frequency);
-      lfo.start();
-    });
 
     // Melody scheduler — a random walk on the pentatonic scale, so phrases
     // always feel connected instead of jumping randomly.
