@@ -28,7 +28,7 @@ interface WorldState {
   setMoveTarget: (p: [number, number, number] | null) => void;
 }
 
-export const useWorld = create<WorldState>((set) => ({
+export const useWorld = create<WorldState>()((set) => ({
   phase: "loading",
   theme: "night",
   muted: true,
@@ -49,3 +49,8 @@ export const useWorld = create<WorldState>((set) => ({
   toggleInfo: (v) => set((s) => ({ infoOpen: v ?? !s.infoOpen })),
   setMoveTarget: (p) => set({ moveTarget: p }),
 }));
+
+// Dev/debug handle — lets tooling inspect world state in the browser console.
+if (typeof window !== "undefined") {
+  (window as unknown as { __world: typeof useWorld }).__world = useWorld;
+}

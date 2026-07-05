@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { OrbitControls } from "@react-three/drei";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { useWorld } from "@/store/useWorld";
 import { zones } from "@/lib/content";
@@ -10,56 +10,144 @@ import { DEFAULT_CAM, DEFAULT_TARGET, DEFAULT_ZOOM, FOCUS_ZOOM } from "@/lib/lay
 
 const ISO_OFFSET = new THREE.Vector3(...DEFAULT_CAM);
 
+interface Flight {
+  start: number;
+  dur: number;
+  fromPos: THREE.Vector3;
+  toPos: THREE.Vector3;
+  fromTgt: THREE.Vector3;
+  toTgt: THREE.Vector3;
+  fromZoom: number;
+  toZoom: number;
+  /** user wheel / drag aborts the flight (used for intro + return-to-overview) */
+  cancellable: boolean;
+}
+
+const easeInOutCubic = (t: number) =>
+  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
 /**
- * Orthographic camera controller. Free orbit while exploring; on zone focus it
- * flies to that zone's vantage, zooms in, and locks input until the panel closes.
+ * Camera controller with a proper flight system:
+ * - cinematic fly-in when you first enter the world
+ * - smooth flight to a building when its zone opens
+ * - smooth return to the overview when the panel closes
+ * - otherwise, full free orbit + scroll zoom (sane zoom range for ortho)
  */
 export function Rig() {
   const controls = React.useRef<React.ComponentRef<typeof OrbitControls>>(null);
+  const gl = useThree((s) => s.gl);
   const activeZone = useWorld((s) => s.activeZone);
   const phase = useWorld((s) => s.phase);
 
-  const camGoal = React.useRef(new THREE.Vector3());
-  const tgtGoal = React.useRef(new THREE.Vector3(...DEFAULT_TARGET));
+  const flight = React.useRef<Flight | null>(null);
+  const prevZone = React.useRef<typeof activeZone>(null);
+  const introDone = React.useRef(false);
 
-  useFrame((state, dt) => {
+  const beginFlight = React.useCallback(
+    (
+      cam: THREE.OrthographicCamera,
+      tgt: THREE.Vector3,
+      toPos: THREE.Vector3,
+      toTgt: THREE.Vector3,
+      toZoom: number,
+      dur: number,
+      cancellable: boolean,
+    ) => {
+      flight.current = {
+        start: performance.now(),
+        dur,
+        fromPos: cam.position.clone(),
+        toPos,
+        fromTgt: tgt.clone(),
+        toTgt,
+        fromZoom: cam.zoom,
+        toZoom,
+        cancellable,
+      };
+    },
+    [],
+  );
+
+  // Cinematic intro: sweep in from a rotated, pulled-back vantage on first enter.
+  React.useEffect(() => {
+    if (phase !== "explore" || introDone.current) return;
+    introDone.current = true;
     const c = controls.current;
     if (!c) return;
-    const cam = state.camera as THREE.OrthographicCamera;
-    const k = Math.min(1, dt * 2.4);
+    const cam = c.object as THREE.OrthographicCamera;
+
+    const toTgt = new THREE.Vector3(...DEFAULT_TARGET);
+    const toPos = toTgt.clone().add(ISO_OFFSET);
+    // Start: orbit rotated ~120°, slightly higher, zoomed out.
+    const startOffset = ISO_OFFSET.clone()
+      .applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI * 0.66)
+      .multiplyScalar(1.15);
+    startOffset.y += 14;
+    cam.position.copy(toTgt).add(startOffset);
+    cam.zoom = 0.45;
+    cam.updateProjectionMatrix();
+    c.target.copy(toTgt);
+
+    beginFlight(cam, c.target, toPos, toTgt, DEFAULT_ZOOM, 3000, true);
+  }, [phase, beginFlight]);
+
+  // Zone focus / unfocus flights.
+  React.useEffect(() => {
+    const c = controls.current;
+    if (!c) return;
+    const cam = c.object as THREE.OrthographicCamera;
 
     if (activeZone) {
       const z = zones.find((zz) => zz.id === activeZone);
       if (z) {
-        c.enabled = false;
-        // Keep the isometric angle; pan so the zone is centered, then zoom in.
-        tgtGoal.current.set(...z.target);
-        camGoal.current.copy(tgtGoal.current).add(ISO_OFFSET);
-        state.camera.position.lerp(camGoal.current, k);
-        c.target.lerp(tgtGoal.current, k);
-        cam.zoom = THREE.MathUtils.lerp(cam.zoom, FOCUS_ZOOM, k);
-        cam.updateProjectionMatrix();
+        const toTgt = new THREE.Vector3(...z.target);
+        const toPos = toTgt.clone().add(ISO_OFFSET);
+        beginFlight(cam, c.target, toPos, toTgt, FOCUS_ZOOM, 1100, false);
       }
+    } else if (prevZone.current) {
+      // Panel just closed — glide back to the overview (user input cancels).
+      const toTgt = new THREE.Vector3(...DEFAULT_TARGET);
+      const toPos = toTgt.clone().add(ISO_OFFSET);
+      beginFlight(cam, c.target, toPos, toTgt, DEFAULT_ZOOM, 1100, true);
+    }
+    prevZone.current = activeZone;
+  }, [activeZone, beginFlight]);
+
+  // User input cancels cancellable flights so control is never wrestled away.
+  React.useEffect(() => {
+    const el = gl.domElement;
+    const cancel = () => {
+      if (flight.current?.cancellable) flight.current = null;
+    };
+    el.addEventListener("wheel", cancel, { passive: true });
+    el.addEventListener("pointerdown", cancel, { passive: true });
+    return () => {
+      el.removeEventListener("wheel", cancel);
+      el.removeEventListener("pointerdown", cancel);
+    };
+  }, [gl]);
+
+  useFrame(() => {
+    const c = controls.current;
+    if (!c) return;
+    const cam = c.object as THREE.OrthographicCamera;
+
+    const f = flight.current;
+    if (f) {
+      c.enabled = false;
+      const t = Math.min((performance.now() - f.start) / f.dur, 1);
+      const k = easeInOutCubic(t);
+      cam.position.lerpVectors(f.fromPos, f.toPos, k);
+      c.target.lerpVectors(f.fromTgt, f.toTgt, k);
+      cam.zoom = THREE.MathUtils.lerp(f.fromZoom, f.toZoom, k);
+      cam.updateProjectionMatrix();
+      if (t >= 1) flight.current = null;
     } else {
-      c.enabled = phase === "explore";
+      // Free control whenever no panel is open; locked while reading a zone.
+      c.enabled = phase === "explore" && !activeZone;
     }
     c.update();
   });
-
-  // When a panel closes, ease the zoom back out to the overview.
-  React.useEffect(() => {
-    if (activeZone !== null) return;
-    const cam = controls.current?.object as THREE.OrthographicCamera | undefined;
-    if (!cam) return;
-    let raf = 0;
-    const step = () => {
-      cam.zoom = THREE.MathUtils.lerp(cam.zoom, DEFAULT_ZOOM, 0.12);
-      cam.updateProjectionMatrix();
-      if (Math.abs(cam.zoom - DEFAULT_ZOOM) > 0.4) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [activeZone]);
 
   return (
     <OrbitControls
@@ -68,8 +156,10 @@ export function Rig() {
       enablePan={false}
       enableDamping
       dampingFactor={0.08}
-      minZoom={12}
-      maxZoom={70}
+      zoomSpeed={0.9}
+      rotateSpeed={0.85}
+      minZoom={0.45}
+      maxZoom={4}
       minPolarAngle={0.2}
       maxPolarAngle={1.35}
       target={DEFAULT_TARGET}

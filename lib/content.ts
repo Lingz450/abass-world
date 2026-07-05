@@ -20,13 +20,13 @@ export const profile: Profile = {
   email: "abassibrahim591@gmail.com",
   tagline: "I build sharp, reliable web experiences — and worlds like this one.",
   bio: [
-    "Self-taught full-stack developer with 3+ years shipping production web apps across fintech, e-commerce, edtech, HR, and marketplaces — seven of them live right now.",
-    "By day I keep critical systems running as an IT Support Specialist across two Oil & Gas companies in Lagos. That wires me for uptime, clarity, and calm systems thinking.",
+    "Self-taught full-stack developer with 3+ years shipping production web apps across fintech, e-commerce, edtech, AI, and marketplaces — fourteen of them live right now.",
+    "By day I keep critical systems running as an IT Support Specialist across two Oil & Gas companies in Lagos, and I build for organisations from enterprise mentorship programmes to nonprofits. That wires me for uptime, clarity, and calm systems thinking.",
     "600+ commits to my own projects in the last year, a 500+ member trading community I built from zero, and a habit of turning ambitious ideas into things that actually ship.",
   ],
   stats: [
     { k: "3+", v: "Years" },
-    { k: "7", v: "Live apps" },
+    { k: "14", v: "Live apps" },
     { k: "500+", v: "Community" },
     { k: "600+", v: "Commits / yr" },
   ],
@@ -123,6 +123,83 @@ export const projects: Project[] = [
     live: "https://airtime-vault-plhc.vercel.app/",
     code: "https://github.com/Idansss/AirtimeVault",
   },
+  {
+    n: "08",
+    title: "Dangote Mentorship Portal",
+    domain: "EdTech / Enterprise",
+    year: "2026",
+    blurb:
+      "A professional mentorship platform connecting experienced mentors with emerging talent through a structured 9-step programme — personalised career development, milestone tracking, and full bilingual support (English & French). Built for an enterprise mentorship initiative.",
+    tags: ["Next.js", "TypeScript", "i18n", "Enterprise"],
+    live: "https://dangote-mentorship-portal.vercel.app/",
+    code: "https://github.com/Idansss/dangote-mentorship-portal",
+  },
+  {
+    n: "09",
+    title: "Maxx Engage",
+    domain: "Agency / Studio",
+    year: "2026",
+    blurb:
+      "The studio site for a 3-person Lagos web development team building production-ready websites, web apps, and data tools for clients globally — full-stack engineering, e-commerce, dashboards, and UI/UX, from discovery through post-launch support.",
+    tags: ["Next.js", "TypeScript", "Studio"],
+    live: "https://maxx-engage.vercel.app/",
+    code: "https://github.com/Idansss/Maxx-Engage",
+  },
+  {
+    n: "10",
+    title: "ChopFast",
+    domain: "Food Delivery",
+    year: "2026",
+    blurb:
+      "An African food delivery platform spanning 8 cities across Nigeria, Ghana, and Kenya — 200+ restaurants, jollof to suya to shawarma, ~32-minute average delivery, secure payments, and live order tracking.",
+    tags: ["Next.js", "TypeScript", "Marketplace"],
+    live: "https://chop-fast.vercel.app/",
+    code: "https://github.com/Idansss/ChopFast",
+  },
+  {
+    n: "11",
+    title: "Second Brain",
+    domain: "AI / Productivity",
+    year: "2026",
+    blurb:
+      "An AI-enhanced knowledge workspace: instant note capture, AI-powered search and smart summaries, automatic task extraction, and a knowledge graph that connects related ideas so your notes think with you.",
+    tags: ["Next.js", "TypeScript", "AI"],
+    live: "https://second-brain-web-liard.vercel.app/",
+    code: "https://github.com/Idansss/Second-Brain",
+  },
+  {
+    n: "12",
+    title: "IJOBA 606",
+    domain: "Fintech / EdTech",
+    year: "2026",
+    blurb:
+      "A Nigerian tax education platform that demystifies PAYE taxation — interactive quizzes with badges and leaderboards, a clean tax estimator, community forums, and access to verified tax consultants.",
+    tags: ["Next.js", "TypeScript", "Gamification"],
+    live: "https://ijoba606.vercel.app/",
+    code: "https://github.com/Idansss/ijoba606",
+  },
+  {
+    n: "13",
+    title: "Kickoff",
+    domain: "Social / Sports",
+    year: "2026",
+    blurb:
+      "A football social network — match discussions, fan communities, and social features built around the beautiful game.",
+    tags: ["Next.js", "TypeScript", "Social"],
+    live: "https://kickoff-omega.vercel.app/",
+    code: "https://github.com/Idansss/Kickoff",
+  },
+  {
+    n: "14",
+    title: "Blessing Movement",
+    domain: "Nonprofit",
+    year: "2026",
+    blurb:
+      "The digital home of a Christian nonprofit coordinating outreach at scale — medical screenings, food distribution, worship events, and volunteer & donation flows for a global community.",
+    tags: ["Next.js", "TypeScript", "Nonprofit"],
+    live: "https://blessing-movement.vercel.app/",
+    code: "https://github.com/Idansss/Blessing-Movement",
+  },
 ];
 
 export interface Job {
@@ -161,7 +238,7 @@ export const career: Job[] = [
     period: "2022 — Present",
     location: "Remote · Lagos",
     points: [
-      "Designed, built, and shipped seven live production web apps.",
+      "Designed, built, and shipped fourteen live production web apps — including platforms for an enterprise mentorship programme and a nonprofit.",
       "Full-stack across React, Next.js, TypeScript, Node, Postgres, Prisma, Supabase.",
       "Built Web3 tooling and automation bots; deploy on Vercel & Netlify.",
     ],
@@ -241,7 +318,7 @@ export const zones: ZoneMeta[] = [
   {
     id: "projects",
     label: "Projects",
-    blurb: "Seven shipped products",
+    blurb: "Fourteen shipped products",
     cam: [-5.5, 6, 3.5],
     target: [-7.5, 1.6, -5.5],
   },

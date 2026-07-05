@@ -96,9 +96,12 @@ export function answerQuestion(raw: string): GuideReply {
 
   // Projects in general / best / count
   if (has(q, "project", "build", "built", "ship", "app", "product", "portfolio", "best", "made")) {
-    const list = projects.map((p) => p.title).join(", ");
+    const highlights = projects
+      .slice(0, 6)
+      .map((p) => p.title)
+      .join(", ");
     return {
-      text: `Abass has shipped ${projects.length} live production apps: ${list}. They span fintech, e-commerce, edtech, HR, and marketplaces. Open the Projects zone to browse them with live + code links.`,
+      text: `Abass has shipped ${projects.length} live production apps — including ${highlights}, and more. They span fintech, e-commerce, edtech, AI, and enterprise work. Open the Projects zone to browse all of them with live + code links.`,
       openZone: "projects",
     };
   }

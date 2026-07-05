@@ -19,6 +19,8 @@ export interface Palette {
   lampGlow: number;
   accent: string;
   accent2: string;
+  cloud: string;
+  rock: string;
 }
 
 const day: Palette = {
@@ -40,6 +42,8 @@ const day: Palette = {
   lampGlow: 0.15,
   accent: "#8bd44a",
   accent2: "#3fb9a0",
+  cloud: "#ffffff",
+  rock: "#b8b2a6",
 };
 
 const night: Palette = {
@@ -61,6 +65,8 @@ const night: Palette = {
   lampGlow: 1.0,
   accent: "#c8f04a",
   accent2: "#4af0c8",
+  cloud: "#2c3c5e",
+  rock: "#3d4450",
 };
 
 export function getPalette(theme: Theme): Palette {

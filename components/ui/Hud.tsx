@@ -23,7 +23,7 @@ function IconButton({
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="glass flex h-11 w-11 items-center justify-center rounded-xl text-[18px] transition-transform hover:scale-105"
+      className="glass flex h-10 w-10 items-center justify-center rounded-xl text-[16px] transition-transform hover:scale-105 sm:h-11 sm:w-11 sm:text-[18px]"
       style={{
         color: active ? "#0a0a0a" : "var(--ui-text)",
         background: active ? "var(--accent)" : "var(--ui-bg)",
@@ -59,7 +59,7 @@ export function Hud() {
           transition={{ duration: 0.5 }}
         >
           {/* Top-right controls */}
-          <div className="fixed right-4 top-4 z-[70] flex gap-2">
+          <div className="fixed right-3 top-3 z-[70] flex gap-1.5 sm:right-4 sm:top-4 sm:gap-2">
             <IconButton label="Toggle day / night" onClick={toggleTheme}>
               {theme === "day" ? "☀️" : "🌙"}
             </IconButton>
@@ -87,12 +87,12 @@ export function Hud() {
           ) : null}
 
           {/* Bottom zone quick-nav */}
-          <div className="fixed bottom-4 left-1/2 z-[55] flex -translate-x-1/2 flex-wrap justify-center gap-1.5 px-3">
+          <div className="fixed bottom-3 left-1/2 z-[55] flex w-full max-w-[560px] -translate-x-1/2 flex-wrap justify-center gap-1.5 px-3 sm:bottom-4">
             {zones.map((z) => (
               <button
                 key={z.id}
                 onClick={() => setActiveZone(z.id)}
-                className="glass rounded-full px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-transform hover:scale-105"
+                className="glass rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-transform hover:scale-105 sm:px-3.5 sm:py-2 sm:text-[11px]"
                 style={{
                   color: activeZone === z.id ? "#0a0a0a" : "var(--ui-text)",
                   background: activeZone === z.id ? "var(--accent)" : "var(--ui-bg)",
